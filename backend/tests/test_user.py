@@ -108,3 +108,4 @@ def test_delete_user(client):
 
     response = client.get('/api/v1/users/1')
     assert response.status_code == 404
+    assert response.json() == {'detail': 'User not found'}
